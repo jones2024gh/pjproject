@@ -2381,7 +2381,8 @@ PJ_DEF(pj_status_t) pjsua_set_null_snd_dev(void)
      * a null port.
      */
     status = pjmedia_master_port_create(pjsua_var.snd_pool, pjsua_var.null_port,
-                                        conf_port, 0, &pjsua_var.null_snd);
+                                        conf_port, PJMEDIA_CLOCK_NO_HIGHEST_PRIO,
+                                        &pjsua_var.null_snd);
     if (status != PJ_SUCCESS) {
         pjsua_perror(THIS_FILE, "Unable to create null sound device",
                      status);
